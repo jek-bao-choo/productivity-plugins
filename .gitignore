@@ -7,6 +7,9 @@
 __pycache__/
 *.pyc
 
+# comms-assistant: default tracker written by summarising-slack-thread
+slack-thread-tracker.md
+
 # admin-process: private timesheet outputs and opportunity lists
 timesheet-*.docx
 timesheet-*.md

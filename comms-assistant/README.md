@@ -1,6 +1,6 @@
 # comms-assistant
 
-Draft and summarise Slack communications, summarise long Slack threads into Q&A blocks, build a daily TIL FAQ newsletter, draft technical questions to ask in Slack with a recommended channel, draft daily opportunity updates, draft PoC status update emails as Gmail drafts, rewrite text in 16 communication frameworks to pick from, and flatten communication with people across Slack, Gmail, Calendar, Drive and Zoom using MCP tools.
+Draft and summarise Slack communications, summarise long Slack threads into Q&A blocks and prepend them to a tracking doc, build a daily TIL FAQ newsletter, draft technical questions to ask in Slack with a recommended channel, draft daily opportunity updates, draft PoC status update emails as Gmail drafts, rewrite text in 16 communication frameworks to pick from, and flatten communication with people across Slack, Gmail, Calendar, Drive and Zoom using MCP tools.
 
 ## Prerequisites
 
@@ -18,15 +18,23 @@ Required MCP tools:
 
 `drafting-poc-update-for-gmail` needs a Gmail MCP server instead of Slack.
 
+`summarising-slack-thread` edits `.docx`, `.md` and `.txt` tracking files locally. To add to a `.gdoc` or Google Docs URL it needs a Google Docs or Google Workspace MCP server with a tool that inserts text into a doc. Without one, the blocks stay in chat.
+
 `drafting-daily-opp-update-for-slack` also uses Gmail, Google Calendar and Zoom MCPs when available. Without them it drafts from Slack only and lists the gap in its notes message.
 
 ## Skills
 
 Every skill runs only when you type its slash command (for example `/drafting-poc-update-for-gmail`). Claude never starts them on its own.
 
-### summarising-a-long-slack-message
+### summarising-slack-thread
 
-Summarise one or more long Slack threads into a fixed block you can paste into a doc or newsletter, written as a Datadog Solutions Architect. Paste the thread text with the command, or give a Slack permalink if Slack tools are connected.
+Summarise one or more long Slack threads into a fixed block you can paste into a doc or newsletter, written as a Datadog Solutions Architect. Give it one of three inputs, or a mix:
+
+- **One Slack thread URL.** It reads the parent message and every reply, through all pages, including messages shared into the thread. A link to a reply works too.
+- **Several Slack thread URLs**, separated by spaces, commas or new lines. Each thread is read in full and gets its own block, in the order you gave them. Two links to the same thread give one block. If a thread cannot be read, the rest are still summarised and the failed URL is named.
+- **Text copied from Slack**, holding one thread or several. The paste itself is summarised.
+
+URLs need Slack tools to be connected.
 
 Each thread becomes:
 
@@ -42,11 +50,19 @@ EXTERNAL_URLs: {every URL in the thread, separated by " | ", or None}
 SLACK_URL: {the thread permalink, or Not available}
 ```
 
-Several threads are separated by `---`. Threads with no conclusion end with "The discussion is ongoing/unresolved." Datadog product names (Monitors, APM, Log Management and so on) are used accurately. The result stays in chat and is not sent anywhere.
+Several threads are separated by `---`. Threads with no conclusion end with "The discussion is ongoing/unresolved." Datadog product names (Monitors, APM, Log Management and so on) are used accurately. The result is not sent anywhere. It stays in chat and in the tracking file.
+
+**Tracking file.** Every run also adds the blocks to the top of a tracking file, newest first, followed by a `---` line.
+
+- **No file attached:** the blocks go into `slack-thread-tracker.md` in the project folder you started Claude in. The file is created if it does not exist. This is your own file, so the skill does not ask.
+- **File attached:** attach or name a `.docx`, `.gdoc`, `.md` or `.txt` file, or a Google Docs URL, and the blocks go into that file instead, never the default tracker. Because an attached file may not be yours, the skill always asks first. The question names the file, its owner when it can tell, and whether the thread is already in the file. Nothing is written unless you choose **Prepend**. An existing local file is backed up to a temp folder before the change, and only the new blocks are added. A `.gdoc` is edited through a Google Docs or Google Workspace MCP tool, never by changing the `.gdoc` pointer file.
 
 **Example prompts:**
-- `/summarising-a-long-slack-message` (then paste the thread)
-- `/summarising-a-long-slack-message https://example.slack.com/archives/C0123/p1731290040000100`
+- `/summarising-slack-thread` (then paste the thread)
+- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100`
+- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100 https://example.slack.com/archives/C0456/p1731300000000200`
+- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100 @acme-poc-tracker.docx`
+- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100 add it to https://docs.google.com/document/d/1AbC/edit`
 
 ### summarising-slack-channel
 
