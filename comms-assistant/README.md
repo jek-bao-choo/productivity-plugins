@@ -18,7 +18,7 @@ Required MCP tools:
 
 `drafting-poc-update-for-gmail` needs a Gmail MCP server instead of Slack.
 
-`summarising-slack-thread` edits `.docx`, `.md` and `.txt` tracking files locally. To add to a `.gdoc` or Google Docs URL it needs a Google Docs or Google Workspace MCP server with a tool that inserts text into a doc. Without one, the blocks stay in chat.
+`summarising-slack-threads` edits `.docx`, `.md` and `.txt` tracking files locally. To add to a `.gdoc` or Google Docs URL it needs a Google Docs or Google Workspace MCP server with a tool that inserts text into a doc. Without one, the blocks stay in chat.
 
 `drafting-daily-opp-update-for-slack` also uses Gmail, Google Calendar and Zoom MCPs when available. Without them it drafts from Slack only and lists the gap in its notes message.
 
@@ -26,7 +26,7 @@ Required MCP tools:
 
 Every skill runs only when you type its slash command (for example `/drafting-poc-update-for-gmail`). Claude never starts them on its own.
 
-### summarising-slack-thread
+### summarising-slack-threads
 
 Summarise one or more long Slack threads into a fixed block you can paste into a doc or newsletter, written as a Datadog Solutions Architect. Give it one of three inputs, or a mix:
 
@@ -58,13 +58,13 @@ Several threads are separated by `---`. Threads with no conclusion end with "The
 - **File attached:** attach or name a `.docx`, `.gdoc`, `.md` or `.txt` file, or a Google Docs URL, and the blocks go into that file instead, never the default tracker. Because an attached file may not be yours, the skill always asks first. The question names the file, its owner when it can tell, and whether the thread is already in the file. Nothing is written unless you choose **Prepend**. An existing local file is backed up to a temp folder before the change, and only the new blocks are added. A `.gdoc` is edited through a Google Docs or Google Workspace MCP tool, never by changing the `.gdoc` pointer file.
 
 **Example prompts:**
-- `/summarising-slack-thread` (then paste the thread)
-- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100`
-- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100 https://example.slack.com/archives/C0456/p1731300000000200`
-- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100 @acme-poc-tracker.docx`
-- `/summarising-slack-thread https://example.slack.com/archives/C0123/p1731290040000100 add it to https://docs.google.com/document/d/1AbC/edit`
+- `/summarising-slack-threads` (then paste the thread)
+- `/summarising-slack-threads https://example.slack.com/archives/C0123/p1731290040000100`
+- `/summarising-slack-threads https://example.slack.com/archives/C0123/p1731290040000100 https://example.slack.com/archives/C0456/p1731300000000200`
+- `/summarising-slack-threads https://example.slack.com/archives/C0123/p1731290040000100 @acme-poc-tracker.docx`
+- `/summarising-slack-threads https://example.slack.com/archives/C0123/p1731290040000100 add it to https://docs.google.com/document/d/1AbC/edit`
 
-### summarising-slack-channel
+### summarising-slack-channels
 
 Summarise recent activity in one or more Slack channels into Q&A blocks with tags, then build a daily TIL FAQ newsletter from them. Start the agent in the folder where you want the files.
 
@@ -76,9 +76,9 @@ What it does:
 Default newsletter tags are `#new-feature #presentation #deadline`. Tags you supply replace the defaults. Blocks with a stated deadline are tagged `#deadline`.
 
 **Example prompts:**
-- `/summarising-slack-channel #general`
-- `/summarising-slack-channel #engineering today`
-- `/summarising-slack-channel #example-support for the past 3 days, newsletter tags #apm #breaking-change`
+- `/summarising-slack-channels #general`
+- `/summarising-slack-channels #engineering today`
+- `/summarising-slack-channels #example-support for the past 3 days, newsletter tags #apm #breaking-change`
 
 ### flattening-communication
 

@@ -1,9 +1,9 @@
 ---
-name: summarising-slack-channel
+name: summarising-slack-channels
 description: >-
   Summarise Slack channel messages over a timeframe into technical Q&A blocks with
   tags, and build a daily TIL FAQ newsletter from them. Run only when the user
-  explicitly types /summarising-slack-channel.
+  explicitly types /summarising-slack-channels.
 disable-model-invocation: true
 version: "0.8.0"
 author: productivity-plugins

@@ -1,5 +1,5 @@
 ---
-name: summarising-slack-thread
+name: summarising-slack-threads
 description: >-
   Summarise one or more long Slack threads, from one Slack thread URL, several
   URLs, or text copied from Slack (reading the parent and every reply of each
@@ -10,7 +10,7 @@ description: >-
   file, only after the user gives permission, or by default
   slack-thread-tracker.md in the project folder, created if missing, without
   asking. Run only when the user explicitly types
-  /summarising-slack-thread.
+  /summarising-slack-threads.
 disable-model-invocation: true
 argument-hint: "[one or more Slack thread URLs, or text copied from Slack] [tracking file .docx | .gdoc | .md | .txt, default slack-thread-tracker.md]"
 version: "0.2.0"
