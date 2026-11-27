@@ -11,7 +11,7 @@
       "name": "comms-assistant",
       "source": "./comms-assistant",
       "description": "Draft and summarise Slack communications, summarise long Slack threads into Q&A blocks and prepend them to a tracking doc, build a daily TIL FAQ newsletter, draft technical questions to ask in Slack with a recommended channel, draft daily opportunity updates, draft PoC status update emails as Gmail drafts, rewrite text in 16 communication frameworks to pick from, and flatten communication with people across Slack, Gmail, Calendar, Drive and Zoom using MCP tools",
-      "version": "0.15.0"
+      "version": "0.17.0"
     },
     {
       "name": "sales-process",

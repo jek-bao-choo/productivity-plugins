@@ -68,15 +68,17 @@ Several threads are separated by `---`. Threads with no conclusion end with "The
 
 Summarise recent activity in one or more Slack channels into Q&A blocks with tags, then build a daily TIL FAQ newsletter from them. Start the agent in the folder where you want the files.
 
-What it does:
-1. Saves one summary file per channel, named `{section}-{channel}-{YYYY-MM-DD}-to-{YYYY-MM-DD}.md`.
-2. Copies every Q&A block whose `TAGS:` match any newsletter tag, or whose `MESSAGE_COUNT` is more than 10, into `newsletter-{today}.md`. The file is created or appended to. Blocks already in it are skipped.
-3. Moves this run's summary files into `archive-{today}/`.
+What it does, for each day in the period (GMT days):
+1. Saves one summary file per channel for that day, named `{section}-{channel}-{YYYY-MM-DD}.md`.
+2. Copies every Q&A block whose `TAGS:` match any newsletter tag, or whose `MESSAGE_COUNT` is more than 10, into `newsletter-{YYYY-MM-DD}.md` for that day. The file is created or appended to. Blocks already in it are skipped.
+3. Moves that day's summary files into `archive-{YYYY-MM-DD}/`. A day with no messages still gets an empty archive folder.
+
+With no timeframe given, it summarises from the latest `archive-YYYY-MM-DD` folder's date to now, up to 14 days. With no archive folder, it summarises the last 14 days.
 
 Default newsletter tags are `#new-feature #presentation #deadline`. Tags you supply replace the defaults. Blocks with a stated deadline are tagged `#deadline`.
 
 **Example prompts:**
-- `/summarising-slack-channels #general`
+- `/summarising-slack-channels #general` (since the last archive, max 14 days)
 - `/summarising-slack-channels #engineering today`
 - `/summarising-slack-channels #example-support for the past 3 days, newsletter tags #apm #breaking-change`
 
