@@ -35,7 +35,7 @@
       "name": "video-editing",
       "source": "./video-editing",
       "description": "Video editing workflow tools: OBS Studio recording setup, a pipeline orchestrator, ElevenLabs speech-to-text transcription, silence cutting, spoken-mistake cutting with lip-sync QA, visual story planning, overlay planning, section-by-section HyperFrames builds, final assembly, QA and delivery for talking-head recordings, a YouTube title and custom thumbnail pair for each upload, and YouTube Shorts cut from a finished video",
-      "version": "0.20.0"
+      "version": "0.20.1"
     },
     {
       "name": "admin-process",
