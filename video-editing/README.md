@@ -111,3 +111,6 @@ If an upstream file changes after approval, every later step is marked stale and
 - "Finish the video"
 - "Make the title and thumbnail for this video"
 - "Make Shorts from this video"
+- "Make a 30 to 45 second Short from the main takeaway, keeping my words and audio"
+- "Make a vertical version of the full 90 seconds starting at 4:10"
+- "Make the thumbnail and Shorts for this video"
