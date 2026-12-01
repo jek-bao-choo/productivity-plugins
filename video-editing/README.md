@@ -4,7 +4,7 @@ Edit a talking-head or screen recording from raw footage to a delivered video: t
 
 Every step is a tested prompt kept word for word in its skill. Each step plans first, and the orchestrator (`starting-video-editing`) runs them in order.
 
-![Video editing pipeline: prerequisites, then starting-video-editing runs steps 0 to 7, ending with creating-youtube-custom-thumbnails](pipeline.svg)
+![Video editing pipeline: prerequisites, then starting-video-editing runs steps 0 to 8, ending with creating-youtube-shorts](pipeline.svg)
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ Set `ELEVENLABS_API_KEY` in your environment or in a `.env` file in the project 
 
 1. Copy the recording into its own folder as `raw.mp4`.
 2. Open Claude Code in that folder and say **"edit this video"**.
-3. On the first run, answer the settings it asks for, all at once: the folder to reuse helper scripts from, whether to plan overlays, fresh transcription at the end, final render quality, privacy, a pinned HyperFrames CLI, and whether to make a YouTube thumbnail.
+3. On the first run, answer the settings it asks for, all at once: the folder to reuse helper scripts from, whether to plan overlays, fresh transcription at the end, final render quality, privacy, a pinned HyperFrames CLI, and packaging: a YouTube thumbnail, Shorts, both or neither (thumbnail only by default; Shorts are opt-in). With both, the two steps run at the same time in separate subagents.
 
 With `auto_advance` on (the default), the run keeps going and stops only for:
 - a video or audio clip you need to review (files go to `reviews/<step>/`, with a Review block giving the path, sound on or off, and timecodes);
@@ -81,7 +81,7 @@ You can also run any skill on its own by naming it, for example "run cutting-mis
 | 5 | `building-sections` (a pilot section, then the rest in parallel) | Builds sections in HyperFrames with GSAP: one pilot alone, then every remaining section at once with helper agents and one render; checks sync, reviews each | `film/`, `reviews/build/`, the `<section>: approved` line in `film/REVIEW.md` | review of each section |
 | 6 | `finishing-video` | Assembles every section, Studio check, draft QA, final render, SRT and VTT captions | `renders/final-v<N>.mp4`, `deliver/` with `VERIFY.md` and `captions.srt` / `.vtt` | Studio, draft and final review |
 | 7 | `creating-youtube-custom-thumbnails` (optional) | Packaging after the edit: a publish-ready title and a 1280x720 thumbnail for the `90s` channel, plus two alternate pairs, in the channel's amber `#F59E0B` accent | `thumbnail/PACKAGE.md`, `thumbnail/thumbnail-v<N>.png`, `reviews/thumbnail/` | which title and thumbnail pair to use |
-| | `creating-youtube-shorts` | Standalone, after the edit. Turns a finished video into vertical Shorts: a 30 to 45 s takeaway Short in your words and audio, a vertical adaptation of a full sequence, or a produced Short with graphics, B-roll, music and SFX | `shorts/<slug>/renders/short-v<N>.mp4`, `VERIFY.md` per Short | which moments and mode, caption and music handling, the framing preview or animatic, draft review |
+| 8 | `creating-youtube-shorts` (optional) | Turns a finished video into vertical Shorts: a 30 to 45 s takeaway Short in your words and audio, a vertical adaptation of a full sequence, or a produced Short with graphics, B-roll, music and SFX | `shorts/<slug>/renders/short-v<N>.mp4`, `VERIFY.md` per Short | which moments and mode, caption and music handling, the framing preview or animatic, draft review |
 
 ## What PIPELINE.md records
 

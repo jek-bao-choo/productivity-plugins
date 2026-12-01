@@ -21,7 +21,7 @@ author: productivity-plugins
 
 # Creating YouTube Shorts
 
-Turn one source video into finished YouTube Shorts. This is a standalone skill in the video editing plugin. It usually runs after finishing-video on the delivered MP4, but any talking-head or screen-and-camera MP4 works. The orchestrator doesn't run it.
+Turn one source video into finished YouTube Shorts. This is agent 8 (creating-youtube-shorts) of the video editing pipeline, the last step: the orchestrator runs it after finishing-video on the delivered MP4, with the source, transcript and settings in its Run settings. It also runs on its own for any talking-head or screen-and-camera MP4.
 
 Work in four phases and stop after each for the user's approval. Everything stays on this machine except paid calls the user approves.
 
@@ -88,7 +88,7 @@ Otherwise read every spoken line, not just a skim, and propose 3 to 8 candidates
 - has something to show: a screen action, a result, an expression, a diagram;
 - runs 30 to 45 s for a takeaway Short, longer only as far as the result needs. An adaptation runs as long as its sequence (YouTube allows up to 3 minutes).
 
-Show a ranked table: rank, slug, recommended mode, source in and out (plus any setup line's source time), length, the hook line (verbatim), the viewer's question, where it pays off, visual evidence available, and the risk (missing context, weak ending, dense UI). Cut a low-resolution preview of each candidate into `shorts/reviews/candidates/` so the user can watch them.
+Show a ranked table: rank, slug, recommended mode, source in and out (plus any setup line's source time), length, the hook line (verbatim), the viewer's question, where it pays off, visual evidence available, and the risk (missing context, weak ending, dense UI). Save the table as `shorts/CANDIDATES.md` (mode "x") and cut a low-resolution preview of each candidate into `shorts/reviews/candidates/` so the user can watch them.
 
 Ask in one batch: which candidates to make, the mode for each, and, when the export already has them, how to handle its captions and music. Recommended defaults:
 - **Audio:** reuse the export's audio as it is; add no second music bed.
@@ -99,7 +99,7 @@ Stop.
 
 ## Phase 2: Plan each Short
 
-Do this for each chosen Short. Shorts are independent, so several can be planned and built in parallel with helper agents, one per Short; only one render runs at a time. Takeaway and adaptation Shorts use 2.1, 2.2 and 2.5; produced Shorts use 2.1 to 2.4.
+Do this for each chosen Short. Shorts are independent, so several can be planned and built in parallel with helper agents, one per Short. Only the lead (this skill's main run, or the orchestrator in the pipeline) asks the user and writes shared files; helpers return to it at every stop. Only one video render runs at a time: a helper creates `shorts/render.lock` with mode "x" (its slug and start time) before rendering and deletes it afterwards, and waits while it exists. Takeaway and adaptation Shorts use 2.1, 2.2 and 2.5; produced Shorts use 2.1 to 2.4.
 
 ### 2.1 Cut the speech
 

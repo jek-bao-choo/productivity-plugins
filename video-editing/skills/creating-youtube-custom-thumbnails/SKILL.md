@@ -21,7 +21,7 @@ author: productivity-plugins
 
 # Creating YouTube Custom Thumbnails
 
-This is agent 7 (creating-youtube-custom-thumbnails) of the video editing pipeline, the last step after finishing-video. It also runs on its own for any upload. When the orchestrator runs it, the brief and output paths come from its Run settings.
+This is agent 7 (creating-youtube-custom-thumbnails) of the video editing pipeline, after finishing-video. It also runs on its own for any upload. When the orchestrator runs it, the brief and output paths come from its Run settings.
 
 Follow this tested prompt exactly as written; do not reinterpret or simplify it.
 

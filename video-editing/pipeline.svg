@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1666" viewBox="0 0 1000 1666" role="img" aria-label="Video editing pipeline: prerequisites, then starting-video-editing runs steps 0 to 7, ending with creating-youtube-custom-thumbnails">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1792" viewBox="0 0 1000 1792" role="img" aria-label="Video editing pipeline: prerequisites, then starting-video-editing runs steps 0 to 8, ending with creating-youtube-shorts">
 <style>
   .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
   .mono { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -20,7 +20,7 @@
   .leg { font-size: 13px; fill: #3D2F5C; }
 </style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A7FA3"/></marker><marker id="arrowp" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#632CA6"/></marker></defs>
-<rect width="1000" height="1666" fill="#FFFFFF"/>
+<rect width="1000" height="1792" fill="#FFFFFF"/>
 <text x="40" y="50" class="sans title">Video editing pipeline</text>
 <text x="40" y="76" class="sans sub">From an OBS screen recording to a delivered video, one skill per step, with the orchestrator in charge</text>
 <rect x="40" y="96" width="920" height="214" rx="16" fill="#F6F4FA" stroke="#C2BCD6" stroke-width="1.5"/>
@@ -134,7 +134,19 @@
 <text x="860" y="1452.5" text-anchor="middle" class="sans badge" fill="#5B5470">optional</text>
 <rect x="806" y="1466" width="108" height="24" rx="12" fill="#ECE7F5" stroke="#C2BCD6" stroke-width="1.4"/>
 <text x="860" y="1482.5" text-anchor="middle" class="sans badge" fill="#3D2F5C">you decide</text>
-<line x1="72" y1="504" x2="72" y2="1470.0" stroke="#D3A6FF" stroke-width="4" stroke-linecap="round"/>
+<rect x="110" y="1548" width="820" height="96" rx="14" fill="#FFFFFF" stroke="#B98CEB" stroke-width="1.6" stroke-dasharray="7 5"/>
+<circle cx="152" cy="1596" r="22" fill="#632CA6"/>
+<text x="152" y="1602" text-anchor="middle" class="sans num">8</text>
+<text x="190" y="1580" class="mono name">creating-youtube-shorts</text>
+<text x="190" y="1604" class="sans job">Cuts standalone vertical Shorts from the final: takeaway, adaptation or produced</text>
+<text x="190" y="1628" class="mono outp">→ shorts/&lt;slug&gt;/renders/short-v&lt;N&gt;.mp4, VERIFY.md</text>
+<rect x="806" y="1562" width="108" height="24" rx="12" fill="#FFFFFF" stroke="#8A7FA3" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="860" y="1578.5" text-anchor="middle" class="sans badge" fill="#5B5470">optional</text>
+<rect x="806" y="1592" width="108" height="24" rx="12" fill="#FFB454" stroke="#FFB454" stroke-width="1.4"/>
+<text x="860" y="1608.5" text-anchor="middle" class="sans badge" fill="#4A2E00">you review</text>
+<path d="M930,1356 C962,1356 962,1374 962,1400 L962,1580 C962,1596 950,1596 934,1596" fill="none" stroke="#8A7FA3" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="980" y="1500" text-anchor="middle" transform="rotate(90 980 1500)" class="sans rail">7 and 8 run in parallel</text>
+<line x1="72" y1="504" x2="72" y2="1596.0" stroke="#D3A6FF" stroke-width="4" stroke-linecap="round"/>
 <line x1="72" y1="588.0" x2="106" y2="588.0" stroke="#D3A6FF" stroke-width="3" marker-end="url(#arrowp)"/>
 <circle cx="72" cy="588.0" r="5" fill="#632CA6"/>
 <line x1="72" y1="714.0" x2="106" y2="714.0" stroke="#D3A6FF" stroke-width="3" marker-end="url(#arrowp)"/>
@@ -151,21 +163,23 @@
 <circle cx="72" cy="1344.0" r="5" fill="#632CA6"/>
 <line x1="72" y1="1470.0" x2="106" y2="1470.0" stroke="#D3A6FF" stroke-width="3" marker-end="url(#arrowp)"/>
 <circle cx="72" cy="1470.0" r="5" fill="#632CA6"/>
-<text x="58" y="987.0" text-anchor="middle" transform="rotate(-90 58 987.0)" class="sans rail">runs each step, records results in PIPELINE.md</text>
-<rect x="40" y="1554" width="920" height="100" rx="12" fill="#F6F4FA" stroke="#DCD7E8" stroke-width="1"/>
-<rect x="62" y="1575" width="30" height="22" rx="6" fill="#F8F3FE" stroke="#B98CEB" stroke-width="1.6"/>
-<text x="102" y="1591" class="sans leg">required step</text>
-<rect x="232" y="1575" width="30" height="22" rx="6" fill="#FFFFFF" stroke="#B98CEB" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="272" y="1591" class="sans leg">optional step</text>
-<path d="M402,1595 C430,1595 430,1577 402,1577" fill="none" stroke="#632CA6" stroke-width="2" marker-end="url(#arrowp)"/>
-<text x="440" y="1591" class="sans leg">repeats once per section</text>
-<rect x="62" y="1610" width="96" height="24" rx="12" fill="#FFB454" stroke="#FFB454" stroke-width="1.4"/>
-<text x="110" y="1626.5" text-anchor="middle" class="sans badge" fill="#4A2E00">you review</text>
-<text x="168" y="1627" class="sans leg">stops for you to watch or listen</text>
-<rect x="400" y="1610" width="96" height="24" rx="12" fill="#ECE7F5" stroke="#C2BCD6" stroke-width="1.4"/>
-<text x="448" y="1626.5" text-anchor="middle" class="sans badge" fill="#3D2F5C">you decide</text>
-<text x="506" y="1627" class="sans leg">asks you to choose</text>
-<rect x="660" y="1610" width="96" height="24" rx="12" fill="#FFFFFF" stroke="#E08A00" stroke-width="1.4"/>
-<text x="708" y="1626.5" text-anchor="middle" class="sans badge" fill="#8A4F00">paid call</text>
-<text x="766" y="1627" class="sans leg">costs money; asks first</text>
+<line x1="72" y1="1596.0" x2="106" y2="1596.0" stroke="#D3A6FF" stroke-width="3" marker-end="url(#arrowp)"/>
+<circle cx="72" cy="1596.0" r="5" fill="#632CA6"/>
+<text x="58" y="1050.0" text-anchor="middle" transform="rotate(-90 58 1050.0)" class="sans rail">runs each step, records results in PIPELINE.md</text>
+<rect x="40" y="1680" width="920" height="100" rx="12" fill="#F6F4FA" stroke="#DCD7E8" stroke-width="1"/>
+<rect x="62" y="1701" width="30" height="22" rx="6" fill="#F8F3FE" stroke="#B98CEB" stroke-width="1.6"/>
+<text x="102" y="1717" class="sans leg">required step</text>
+<rect x="232" y="1701" width="30" height="22" rx="6" fill="#FFFFFF" stroke="#B98CEB" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="272" y="1717" class="sans leg">optional step</text>
+<path d="M402,1721 C430,1721 430,1703 402,1703" fill="none" stroke="#632CA6" stroke-width="2" marker-end="url(#arrowp)"/>
+<text x="440" y="1717" class="sans leg">repeats once per section</text>
+<rect x="62" y="1736" width="96" height="24" rx="12" fill="#FFB454" stroke="#FFB454" stroke-width="1.4"/>
+<text x="110" y="1752.5" text-anchor="middle" class="sans badge" fill="#4A2E00">you review</text>
+<text x="168" y="1753" class="sans leg">stops for you to watch or listen</text>
+<rect x="400" y="1736" width="96" height="24" rx="12" fill="#ECE7F5" stroke="#C2BCD6" stroke-width="1.4"/>
+<text x="448" y="1752.5" text-anchor="middle" class="sans badge" fill="#3D2F5C">you decide</text>
+<text x="506" y="1753" class="sans leg">asks you to choose</text>
+<rect x="660" y="1736" width="96" height="24" rx="12" fill="#FFFFFF" stroke="#E08A00" stroke-width="1.4"/>
+<text x="708" y="1752.5" text-anchor="middle" class="sans badge" fill="#8A4F00">paid call</text>
+<text x="766" y="1753" class="sans leg">costs money; asks first</text>
 </svg>

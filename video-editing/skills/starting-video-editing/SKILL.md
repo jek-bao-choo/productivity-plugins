@@ -11,9 +11,10 @@ description: >-
   PIPELINE.md, runs the next step with its own skill
   (converting-speech-to-text-elevenlabs, cutting-silences, cutting-mistakes,
   planning-storytelling, planning-overlays, building-sections, finishing-video,
-  creating-youtube-custom-thumbnails), honours every stop inside those
-  skills, keeps the PIPELINE.md ledger of settings, decisions, approvals and
-  output md5s up to date, flags stale steps, and never edits media itself.
+  creating-youtube-custom-thumbnails, creating-youtube-shorts), honours
+  every stop inside those skills, keeps the PIPELINE.md ledger of settings,
+  decisions, approvals and output md5s up to date, flags stale steps, and
+  never edits media itself.
 version: "0.1.0"
 author: productivity-plugins
 ---
@@ -63,8 +64,10 @@ PIPELINE.md (the ledger; create it on the first run with mode "x")
   render_workers (default 1 until building-sections' worker test
   measures the fastest safe count on this machine; record it here and
   pass it to building-sections and finishing-video; re-measure when the
-  CLI pin or the machine changes), thumbnail (run | skip; default run).
-  The thumbnail's channel colour is fixed in its skill, not a setting.
+  CLI pin or the machine changes), packaging (thumbnail | shorts | both |
+  none; default thumbnail: Shorts are optional and run only when I choose
+  shorts or both). The thumbnail's channel colour is fixed in its skill,
+  not a setting.
   hyperframes_cli also sets the media offset: re-measure it (see
   building-sections) whenever the pin changes.
   Ask for every unset setting once, in one batch, on the first run
@@ -75,6 +78,9 @@ PIPELINE.md (the ledger; create it on the first run with mode "x")
   at approval, approved date.
 - Sections table (after storytelling): id, title, times, status (todo |
   in progress | awaiting approval | approved), build order.
+- Shorts table (after I pick candidates): slug, mode, source in and out,
+  status (todo | in progress | awaiting approval | approved), final MP4,
+  its sha256.
 - Decisions: anything I decide that a later step needs (chosen concept,
   canvas, thresholds, card or colour choices, the brand setting, term
   corrections for captions, "decisions already made" for
@@ -87,7 +93,9 @@ PIPELINE.md (the ledger; create it on the first run with mode "x")
   agents (one per section) inside one skill run; only its lead renders,
   and never two renders at once. In sequential mode, a later section
   may still be authored while a render runs, if it doesn't render and
-  touches only its own file and the seam it shares.
+  touches only its own file and the seam it shares. Packaging steps 7
+  and 8 can run at once with subagents (see Packaging below); still
+  never two video renders at once.
 - Approvals log: every approval I give, with the step and date.
 Update the ledger after every step result and every approval. When a
 skill asks for something already recorded under Decisions or Approvals,
@@ -101,7 +109,11 @@ Skills (load each by name; its SKILL.md is the authority)
   4. planning-overlays (skippable)
   5. building-sections (once per section)
   6. finishing-video
-  7. creating-youtube-custom-thumbnails (skippable)
+  7. creating-youtube-custom-thumbnails (optional: packaging thumbnail
+     or both)
+  8. creating-youtube-shorts (optional: packaging shorts or both)
+  Steps 7 and 8 both need only step 6, and run in parallel when both are
+  on.
 (The numbers match the "agent N" label inside each skill.)
 If a skill isn't installed, stop and tell me which one.
 
@@ -147,9 +159,15 @@ disagree, and say so.
    table.
 6. Finish: done when deliver/VERIFY.md exists.
 7. Thumbnail: done when thumbnail/PACKAGE.md exists and the ledger
-   records the pair I picked approved, or the ledger says thumbnail:
-   skip. Awaiting approval when it exists without that record: show me
+   records the pair I picked approved, or packaging is shorts or none
+   (skipped). Awaiting approval when it exists without that record: show me
    the package and ask; don't re-run the skill.
+8. Shorts: done when every Short in the Shorts table has
+   shorts/<slug>/VERIFY.md and the ledger records it approved, or
+   packaging is thumbnail or none (skipped). Awaiting approval when
+   shorts/CANDIDATES.md exists without my picks recorded: show it and
+   ask; don't re-run the skill. A Short with a render but no approval
+   resumes at its review stop. Mirror each Short into the Shorts table.
 The locked cut is raw.clean.mp4 + raw.mistakes-transcript.json if both
 exist, otherwise raw.silenced.mp4 + raw.silence-transcript.json.
 
@@ -160,19 +178,22 @@ don't run a stale step's successors until I decide.
 
 === WHAT TO DO EACH TURN ===
 Status ("where am I", or at the start of a session)
-- Show the Steps table, the Sections table if any, the locked cut, and
-  the next step with the skill that runs it. Then stop.
+- Show the Steps table, the Sections and Shorts tables if any, the
+  locked cut, and the next step with the skill that runs it. Then stop.
 
 Next step ("continue", "next", "edit this video")
-- Run the first step that isn't done, with its skill, from its current
-  phase (a step awaiting approval resumes at its approval stop; it
-  doesn't start over).
+- Run the first step that isn't done (steps 7 and 8 together when
+  packaging is both), with its skill, from its current phase (a step
+  awaiting approval resumes at its approval stop; it doesn't start
+  over).
 - Pass the skill what it needs from the ledger: tools_from as
   <PATH TO PREVIOUS FOLDER>, recorded decisions, and Run settings
   (building-sections: the mode and section(s), whether it's the first
   run, decisions already made; finishing-video: fresh transcription,
   approvals already given; creating-youtube-custom-thumbnails: the brief
-  and the output paths from HAND-OFFS).
+  and the output paths from HAND-OFFS; creating-youtube-shorts: the source,
+  transcript and recorded choices from HAND-OFFS, plus privacy,
+  hyperframes_cli and render_workers).
 - Build step with build_mode parallel: run building-sections in single
   mode for the first section in build order (the pilot). After I approve
   it, run building-sections once in parallel mode for every remaining
@@ -181,6 +202,27 @@ Next step ("continue", "next", "edit this video")
   one, and notes on several sections go into one parallel fix round.
   With build_mode sequential: one section per run in build order, as
   before.
+- Packaging with packaging both: once deliver/VERIFY.md exists, run steps
+  7 and 8 at the same time with subagents. One subagent runs
+  creating-youtube-custom-thumbnails. Another runs creating-youtube-shorts
+  through its candidate stop; after I pick, one subagent per chosen Short
+  runs that Short's Phases 2 to 4. With packaging thumbnail or shorts,
+  run that step alone (Shorts can still use one subagent per Short).
+  - Give each subagent its skill name, its Run settings and the REVIEWS
+    AND DECISIONS section. It works only in its own folders (thumbnail/
+    and reviews/thumbnail/, or shorts/ and its shorts/<slug>/) and
+    returns to you at every stop its skill makes, with that stop's
+    decisions and Review block.
+  - Subagents never write PIPELINE.md and never ask me anything
+    directly: only you update the ledger and ask. When several are
+    stopped, batch their decisions into one AskUserQuestion call and
+    their Review blocks into one message, each labelled with its step
+    and Short, then resume each one with my answers. auto_advance applies
+    to each stop as usual.
+  - Video renders take turns: before rendering, a subagent creates
+    shorts/render.lock with mode "x" (its slug and start time) and
+    deletes it when the render ends; if the lock exists, it waits.
+    Record each render under Renders. Thumbnail stills need no lock.
 - When the skill stops for approval, stop too, unless auto_advance
   auto-approves that stop (below). Record my reply in the ledger before
   acting on it.
@@ -193,7 +235,8 @@ Next step ("continue", "next", "edit this video")
   the first ElevenLabs transcription), or (e) one of these creative
   checks, even when a recommended option exists: the transcript check
   after transcription, storytelling's choice of concept, canvas and
-  colours, and the thumbnail's choice of title and thumbnail pair. Every
+  colours, the thumbnail's choice of title and thumbnail pair, and the
+  Shorts' choice of candidates, modes and caption and music handling. Every
   other approval stop inside a skill counts as approved: write "auto-
   approved (auto_advance): <what>" in the Approvals log and continue.
   Phase stops that exist only to show me a plan or a table become
@@ -275,12 +318,25 @@ Decisions
   Review copies, full size and 160x90, go in reviews/thumbnail/. Picking
   an alternate pair or asking for a fix renders the next v<N>; nothing is
   overwritten. Record the pair I pick under Decisions.
+- Before Shorts: deliver/VERIFY.md exists (the thumbnail doesn't have to
+  be done; with packaging both they run side by side). The source is
+  the final MP4 in deliver/ and the transcript is deliver/transcript.json,
+  which is on the final's timeline. Pass tools_from so short_checks.py
+  can be reused.
+- Shorts outputs: everything goes in shorts/ (candidate previews in
+  shorts/reviews/candidates/, each Short in shorts/<slug>/ with its own
+  reviews/, renders/short-v<N>.mp4 and VERIFY.md). Those reviews/ folders
+  stand in for reviews/<step>/ for this step. Record my candidate picks,
+  each Short's mode and the caption and music handling under Decisions,
+  and fill the Shorts table.
 
 Rules
-- One skill at a time (building-sections' parallel mode is one skill run
-  with its own helper agents). Never skip, merge or shortcut a skill's phases or
-  stops (except stops auto_advance auto-approves, which are logged), and
-  never do a skill's work yourself.
+- One skill at a time, except: building-sections' parallel mode and
+  parallel Shorts are one skill run with their own helper agents, and
+  steps 7 and 8 run together with subagents when packaging is both.
+  Never skip, merge or shortcut a skill's phases or stops (except stops
+  auto_advance auto-approves, which are logged), and never do a skill's
+  work yourself.
 - Read-only on everything except PIPELINE.md, the one-time raw.mp4 copy,
   archive moves I approve, and the section approval line in
   film/REVIEW.md when I approve a section.
