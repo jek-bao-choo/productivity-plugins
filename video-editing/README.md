@@ -4,7 +4,7 @@ Edit a talking-head or screen recording from raw footage to a delivered video: t
 
 Every step is a tested prompt kept word for word in its skill. Each step plans first, and the orchestrator (`starting-video-editing`) runs them in order.
 
-![Video editing pipeline: prerequisites, then starting-video-editing runs steps 0 to 6, ending with finishing-video](pipeline.svg)
+![Video editing pipeline: prerequisites, then starting-video-editing runs steps 0 to 7, ending with creating-youtube-custom-thumbnails](pipeline.svg)
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ Set `ELEVENLABS_API_KEY` in your environment or in a `.env` file in the project 
 
 1. Copy the recording into its own folder as `raw.mp4`.
 2. Open Claude Code in that folder and say **"edit this video"**.
-3. On the first run, answer the settings it asks for, all at once: the folder to reuse helper scripts from, whether to plan overlays, fresh transcription at the end, final render quality, privacy and a pinned HyperFrames CLI.
+3. On the first run, answer the settings it asks for, all at once: the folder to reuse helper scripts from, whether to plan overlays, fresh transcription at the end, final render quality, privacy, a pinned HyperFrames CLI, and whether to make a YouTube thumbnail.
 
 With `auto_advance` on (the default), the run keeps going and stops only for:
 - a video or audio clip you need to review (files go to `reviews/<step>/`, with a Review block giving the path, sound on or off, and timecodes);
@@ -80,6 +80,7 @@ You can also run any skill on its own by naming it, for example "run cutting-mis
 | 4 | `planning-overlays` (optional) | Plans lower-third cards and takeovers on top of the story | `plan/overlay-beats.json`, `plan/OVERLAYS.md` | thresholds and which cards to keep |
 | 5 | `building-sections` (a pilot section, then the rest in parallel) | Builds sections in HyperFrames with GSAP: one pilot alone, then every remaining section at once with helper agents and one render; checks sync, reviews each | `film/`, `reviews/build/`, the `<section>: approved` line in `film/REVIEW.md` | review of each section |
 | 6 | `finishing-video` | Assembles every section, Studio check, draft QA, final render, SRT and VTT captions | `renders/final-v<N>.mp4`, `deliver/` with `VERIFY.md` and `captions.srt` / `.vtt` | Studio, draft and final review |
+| 7 | `creating-youtube-custom-thumbnails` (optional) | Packaging after the edit: a publish-ready title and a 1280x720 thumbnail for the `90s` channel, plus two alternate pairs, in the channel's amber `#F59E0B` accent | `thumbnail/PACKAGE.md`, `thumbnail/thumbnail-v<N>.png`, `reviews/thumbnail/` | which title and thumbnail pair to use |
 
 ## What PIPELINE.md records
 
@@ -107,3 +108,4 @@ If an upstream file changes after approval, every later step is marked stale and
 - "Cut the silences"
 - "Build section s2"
 - "Finish the video"
+- "Make the title and thumbnail for this video"

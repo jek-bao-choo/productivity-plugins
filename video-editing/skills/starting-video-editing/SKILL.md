@@ -10,10 +10,10 @@ description: >-
   It is the orchestrator: it detects the project's state from files and
   PIPELINE.md, runs the next step with its own skill
   (converting-speech-to-text-elevenlabs, cutting-silences, cutting-mistakes,
-  planning-storytelling, planning-overlays, building-sections, finishing-video),
-  honours every stop inside those skills, keeps the PIPELINE.md ledger of
-  settings, decisions, approvals and output md5s up to date, flags stale steps,
-  and never edits media itself.
+  planning-storytelling, planning-overlays, building-sections, finishing-video,
+  creating-youtube-custom-thumbnails), honours every stop inside those
+  skills, keeps the PIPELINE.md ledger of settings, decisions, approvals and
+  output md5s up to date, flags stale steps, and never edits media itself.
 version: "0.1.0"
 author: productivity-plugins
 ---
@@ -63,7 +63,8 @@ PIPELINE.md (the ledger; create it on the first run with mode "x")
   render_workers (default 1 until building-sections' worker test
   measures the fastest safe count on this machine; record it here and
   pass it to building-sections and finishing-video; re-measure when the
-  CLI pin or the machine changes).
+  CLI pin or the machine changes), thumbnail (run | skip; default run).
+  The thumbnail's channel colour is fixed in its skill, not a setting.
   hyperframes_cli also sets the media offset: re-measure it (see
   building-sections) whenever the pin changes.
   Ask for every unset setting once, in one batch, on the first run
@@ -100,6 +101,7 @@ Skills (load each by name; its SKILL.md is the authority)
   4. planning-overlays (skippable)
   5. building-sections (once per section)
   6. finishing-video
+  7. creating-youtube-custom-thumbnails (skippable)
 (The numbers match the "agent N" label inside each skill.)
 If a skill isn't installed, stop and tell me which one.
 
@@ -144,6 +146,10 @@ disagree, and say so.
    plan/beat-sheet.json is approved. Mirror this into the Sections
    table.
 6. Finish: done when deliver/VERIFY.md exists.
+7. Thumbnail: done when thumbnail/PACKAGE.md exists and the ledger
+   records the pair I picked approved, or the ledger says thumbnail:
+   skip. Awaiting approval when it exists without that record: show me
+   the package and ask; don't re-run the skill.
 The locked cut is raw.clean.mp4 + raw.mistakes-transcript.json if both
 exist, otherwise raw.silenced.mp4 + raw.silence-transcript.json.
 
@@ -165,7 +171,8 @@ Next step ("continue", "next", "edit this video")
   <PATH TO PREVIOUS FOLDER>, recorded decisions, and Run settings
   (building-sections: the mode and section(s), whether it's the first
   run, decisions already made; finishing-video: fresh transcription,
-  approvals already given).
+  approvals already given; creating-youtube-custom-thumbnails: the brief
+  and the output paths from HAND-OFFS).
 - Build step with build_mode parallel: run building-sections in single
   mode for the first section in build order (the pilot). After I approve
   it, run building-sections once in parallel mode for every remaining
@@ -185,8 +192,8 @@ Next step ("continue", "next", "edit this video")
   (d) a paid external call not already approved in Settings (such as
   the first ElevenLabs transcription), or (e) one of these creative
   checks, even when a recommended option exists: the transcript check
-  after transcription, and storytelling's choice of concept, canvas and
-  colours. Every
+  after transcription, storytelling's choice of concept, canvas and
+  colours, and the thumbnail's choice of title and thumbnail pair. Every
   other approval stop inside a skill counts as approved: write "auto-
   approved (auto_advance): <what>" in the Approvals log and continue.
   Phase stops that exist only to show me a plan or a table become
@@ -257,6 +264,17 @@ Decisions
   "awaiting approval" at once; update each line separately.
 - Before finishing: every section approved (the "<section>: approved"
   line in film/REVIEW.md, mirrored in the ledger).
+- Before the thumbnail: deliver/VERIFY.md exists. The brief is the
+  locked cut's transcript, plan/STORY.md and the final MP4 in deliver/.
+  Source visuals are frames grabbed from that MP4 (genuine captures
+  only). Recent thumbnail examples are thumbnail/ in tools_from, if it
+  exists. A speaker cutout uses only a portrait I approve.
+- Thumbnail outputs: thumbnail/PACKAGE.md (mode "x": the six-part
+  package), thumbnail/thumbnail-v<N>.png (1280x720, rendered locally with
+  the privacy settings) and its overlay layers in thumbnail/layers/.
+  Review copies, full size and 160x90, go in reviews/thumbnail/. Picking
+  an alternate pair or asking for a fix renders the next v<N>; nothing is
+  overwritten. Record the pair I pick under Decisions.
 
 Rules
 - One skill at a time (building-sections' parallel mode is one skill run
