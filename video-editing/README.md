@@ -34,9 +34,9 @@ Say **"set up OBS"** to run the `configuring-obs-studio-screen-recording` skill.
 
 | Skill set | Used by | Install |
 |-----------|---------|---------|
-| HyperFrames (HeyGen) | building-sections, finishing-video | the `hyperframes@hyperframes` plugin, or `npx skills add heygen-com/hyperframes`. If you also have the older copy from the official marketplace (0.8.61), remove it: it doesn't know the `history` command these skills use. |
-| GSAP (GreenSock) | building-sections, finishing-video | `/plugin marketplace add greensock/gsap-skills`, then install from it |
-| ElevenLabs | converting-speech-to-text-elevenlabs | `npx skills add elevenlabs/skills` |
+| HyperFrames (HeyGen) | building-sections, finishing-video, creating-youtube-shorts | the `hyperframes@hyperframes` plugin, or `npx skills add heygen-com/hyperframes`. If you also have the older copy from the official marketplace (0.8.61), remove it: it doesn't know the `history` command these skills use. |
+| GSAP (GreenSock) | building-sections, finishing-video, creating-youtube-shorts | `/plugin marketplace add greensock/gsap-skills`, then install from it |
+| ElevenLabs | converting-speech-to-text-elevenlabs (also used by creating-youtube-shorts) | `npx skills add elevenlabs/skills` |
 | video-editing | everything | `/plugin marketplace add jek-bao-choo/productivity-plugins`, then `/plugin install video-editing@productivity-plugins` |
 
 Run `/reload-plugins` after installing.
@@ -81,6 +81,7 @@ You can also run any skill on its own by naming it, for example "run cutting-mis
 | 5 | `building-sections` (a pilot section, then the rest in parallel) | Builds sections in HyperFrames with GSAP: one pilot alone, then every remaining section at once with helper agents and one render; checks sync, reviews each | `film/`, `reviews/build/`, the `<section>: approved` line in `film/REVIEW.md` | review of each section |
 | 6 | `finishing-video` | Assembles every section, Studio check, draft QA, final render, SRT and VTT captions | `renders/final-v<N>.mp4`, `deliver/` with `VERIFY.md` and `captions.srt` / `.vtt` | Studio, draft and final review |
 | 7 | `creating-youtube-custom-thumbnails` (optional) | Packaging after the edit: a publish-ready title and a 1280x720 thumbnail for the `90s` channel, plus two alternate pairs, in the channel's amber `#F59E0B` accent | `thumbnail/PACKAGE.md`, `thumbnail/thumbnail-v<N>.png`, `reviews/thumbnail/` | which title and thumbnail pair to use |
+| | `creating-youtube-shorts` | Standalone, after the edit: finds Short-worthy moments in a finished video, then plans, builds and checks each vertical Short with captions, graphics, B-roll, music and SFX | `shorts/<slug>/renders/short-v<N>.mp4`, `VERIFY.md` per Short | which moments, the opening and animatic, draft review |
 
 ## What PIPELINE.md records
 
@@ -109,3 +110,4 @@ If an upstream file changes after approval, every later step is marked stale and
 - "Build section s2"
 - "Finish the video"
 - "Make the title and thumbnail for this video"
+- "Make Shorts from this video"

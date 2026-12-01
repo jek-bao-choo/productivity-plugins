@@ -10,8 +10,9 @@ description: >-
   cut-mistakes", even if they don't mention ElevenLabs by name. It is agent 0
   of the editing pipeline, the first step before cutting-silences. The skill runs
   read-only pre-flight checks, extracts the audio so only audio is uploaded,
-  calls the API with curl using glossary.txt keyterms, converts the response to the herk-edit-kit source.json schema,
-  validates timings, and stops for confirmation before any editing step.
+  calls the API with curl using glossary.txt keyterms, converts the response
+  to the word-timestamp transcript schema, validates timings, and stops for
+  confirmation before any editing step.
 version: "0.1.0"
 author: productivity-plugins
 ---
@@ -73,8 +74,7 @@ Outputs
 1. Write the response to transcript.raw.tmp.json. Only if the HTTP status is
    200 and `jq empty` passes, rename it to transcript.raw.json. Otherwise
    delete the temp file and show me the status and error body.
-2. Convert to transcript.json with exactly this schema (herk-edit-kit
-   examples/editing/source.json):
+2. Convert to transcript.json with exactly this schema:
    { language_code, audio_duration_secs, text, words: [ {text, start, end, type} ] }
    - language_code: "eng" -> "en"
    - audio_duration_secs: from the raw response if present, else ffprobe
