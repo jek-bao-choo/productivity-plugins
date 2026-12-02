@@ -308,10 +308,14 @@ Decisions
 - Before finishing: every section approved (the "<section>: approved"
   line in film/REVIEW.md, mirrored in the ledger).
 - Before the thumbnail: deliver/VERIFY.md exists. The brief is the
-  locked cut's transcript, plan/STORY.md and the final MP4 in deliver/.
-  Source visuals are frames grabbed from that MP4 (genuine captures
-  only). Recent thumbnail examples are thumbnail/ in tools_from, if it
-  exists. A speaker cutout uses only a portrait I approve.
+  locked cut's transcript, plan/STORY.md, the final MP4 in deliver/, and
+  the title of the published source the video is based on (a blog post,
+  doc page or announcement). Ask me once for that title if it isn't
+  under Decisions, and record it. Source visuals are frames grabbed from
+  that MP4 (genuine captures only). Recent thumbnail examples are
+  thumbnail/ in tools_from, if it exists. A speaker cutout uses only a
+  portrait I approve. The format label for the top-right corner is
+  recorded under Decisions once I choose it.
 - Thumbnail outputs: thumbnail/PACKAGE.md (mode "x": the six-part
   package), thumbnail/thumbnail-v<N>.png (1280x720, rendered locally with
   the privacy settings) and its overlay layers in thumbnail/layers/.
